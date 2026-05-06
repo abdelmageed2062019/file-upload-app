@@ -1,0 +1,123 @@
+.upload-card {
+  max-width: 420px;
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  margin: 40px auto;
+}
+
+h3 {
+  margin-top: 0;
+  color: #111827;
+  font-weight: 600;
+}
+
+.drop-zone {
+  border: 2px dashed #d1d5db;
+  border-radius: 12px;
+  padding: 32px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  background: #f9fafb;
+}
+
+.drop-zone:hover {
+  border-color: #4f46e5;
+  background: #f8fafc;
+}
+
+.drop-zone.drag-active {
+  border-color: #4f46e5;
+  background: #eef2ff;
+}
+
+.drop-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.icon {
+  font-size: 28px;
+}
+
+.hint {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.file-info {
+  color: #4f46e5;
+  font-weight: 500;
+}
+
+.progress-container {
+  margin-top: 20px;
+  height: 24px;
+  background-color: #f3f4f6;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.progress-bar {
+  height: 100%;
+  background-color: #6366f1;
+  width: 0%;
+  transition: width 0.15s ease-out;
+}
+
+.progress-bar.indeterminate {
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(99, 102, 241, 0) 0%,
+    rgba(99, 102, 241, 1) 50%,
+    rgba(99, 102, 241, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: progress-indeterminate 1.2s linear infinite;
+  transition: none;
+}
+
+@keyframes progress-indeterminate {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.progress-percentage {
+  position: absolute;
+  right: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #ffffff;
+  z-index: 1;
+}
+
+.status-msg {
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.status-msg.success {
+  background-color: #ecfdf5;
+  color: #059669;
+}
+
+.status-msg.error {
+  background-color: #fef2f2;
+  color: #dc2626;
+}

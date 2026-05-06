@@ -1,27 +1,60 @@
 # FileUploadApp
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.1.
+Angular file upload app with a local Express API to demonstrate upload progress, drag & drop, validation, and retry.
 
-## Development server
+## Prerequisites
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Node.js (recommended: latest LTS)
+- npm
 
-## Code scaffolding
+## Setup
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+```bash
+npm install
+```
 
-## Build
+## Run (development)
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+This project runs two processes:
+- Angular dev server (port `4200`)
+- Upload API (Express) (port `5000`)
 
-## Running unit tests
+### 1) Start the API
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+```bash
+npm run start:api
+```
 
-## Running end-to-end tests
+API endpoints:
+- `GET http://localhost:5000/api/health`
+- `POST http://localhost:5000/api/upload` (multipart/form-data, field name: `file`)
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+### 2) Start Angular (with proxy)
 
-## Further help
+```bash
+npm start
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Open:
+- `http://localhost:4200/`
+
+The Angular dev server proxies `/api/*` to `http://localhost:5000` (see `proxy.conf.json`), so the frontend calls:
+- `POST http://localhost:4200/api/upload` → proxied to the API
+
+## Upload behavior (UX)
+
+- Shows progress updates when `event.total` is available.
+- Falls back to an indeterminate “Uploading…” animation when `event.total` is missing.
+- Validates client-side before upload:
+  - Allowed types: PNG, JPEG, PDF
+  - Max size: 25MB
+- Retries once on network errors (status `0`) or server errors (`5xx`).
+
+## Troubleshooting
+
+### `POST /api/upload` returns 404 in the browser
+
+- Make sure you started Angular with the proxy: `npm start` (not plain `ng serve` without proxy)
+- Make sure the API is running on `http://localhost:5000`
+- Quick proxy check: open `http://localhost:4200/api/health` (should return `{"ok":true}`)
+
